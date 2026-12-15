@@ -15,6 +15,13 @@ class ScriptedInstaller extends ScriptedInstallBase
         parent::executeInstall();
     }
 
+    protected function executeUpgrade($oldVersion)
+    {
+        // Idempotent: re-register pages / re-check schema, keep all data.
+        $this->executeInstall();
+        parent::executeUpgrade($oldVersion);
+    }
+
     protected function executeUninstall()
     {
         zen_deregister_admin_pages(['customersJnsAddCustomer']);
