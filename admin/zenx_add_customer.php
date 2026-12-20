@@ -1,4 +1,8 @@
 <?php
+
+// Legacy function-name aliases (pre-rename) for companion code.
+if (!function_exists('jns_add_customer_e')) { function jns_add_customer_e($value) { return zenx_add_customer_e($value); } }
+if (!function_exists('jns_add_customer_column_exists')) { function jns_add_customer_column_exists(string $table, string $column) { return zenx_add_customer_column_exists($table, $column); } }
 /** Customers > Add Customer (zenX). Core admin has no add-new-customer form. */
 require 'includes/application_top.php';
 global $db, $messageStack;
@@ -7,12 +11,12 @@ if (!function_exists('zen_encrypt_password')) {
     require_once DIR_FS_CATALOG . 'includes/functions/password_funcs.php';
 }
 
-function jns_add_customer_e($value): string
+function zenx_add_customer_e($value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-function jns_add_customer_column_exists(string $table, string $column): bool
+function zenx_add_customer_column_exists(string $table, string $column): bool
 {
     global $db;
     $check = $db->Execute(
@@ -23,8 +27,8 @@ function jns_add_customer_column_exists(string $table, string $column): bool
     return !$check->EOF;
 }
 
-$hasTaxExempt = jns_add_customer_column_exists(TABLE_CUSTOMERS, 'customers_tax_exempt');
-$hasWholesale = jns_add_customer_column_exists(TABLE_CUSTOMERS, 'customers_whole')
+$hasTaxExempt = zenx_add_customer_column_exists(TABLE_CUSTOMERS, 'customers_tax_exempt');
+$hasWholesale = zenx_add_customer_column_exists(TABLE_CUSTOMERS, 'customers_whole')
     && (!defined('WHOLESALE_PRICING_CONFIG') || WHOLESALE_PRICING_CONFIG !== 'false');
 $passwordMin = max(8, (int)(defined('ENTRY_PASSWORD_MIN_LENGTH') ? ENTRY_PASSWORD_MIN_LENGTH : 8));
 
@@ -44,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!isset($_POST['securityToken'])
         || !hash_equals((string)($_SESSION['securityToken'] ?? ''), (string)$_POST['securityToken'])) {
         $messageStack->add_session('Security token mismatch. Please try again.', 'error');
-        zen_redirect(zen_href_link(FILENAME_JNS_ADD_CUSTOMER));
+        zen_redirect(zen_href_link(FILENAME_ZENX_ADD_CUSTOMER));
     }
 
     foreach (['firstname', 'lastname', 'email', 'telephone', 'company', 'street', 'suburb',
@@ -162,10 +166,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ['fieldName' => 'registration_ip', 'value' => '', 'type' => 'string'],
             ['fieldName' => 'last_login_ip', 'value' => '', 'type' => 'string'],
         ];
-        if (jns_add_customer_column_exists(TABLE_CUSTOMERS, 'activation_required')) {
+        if (zenx_add_customer_column_exists(TABLE_CUSTOMERS, 'activation_required')) {
             $customerData[] = ['fieldName' => 'activation_required', 'value' => 0, 'type' => 'integer'];
         }
-        if (jns_add_customer_column_exists(TABLE_CUSTOMERS, 'welcome_email_sent')) {
+        if (zenx_add_customer_column_exists(TABLE_CUSTOMERS, 'welcome_email_sent')) {
             $customerData[] = ['fieldName' => 'welcome_email_sent', 'value' => 0, 'type' => 'integer'];
         }
         if ($hasWholesale) {
@@ -234,7 +238,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     [],
                     'default'
                 );
-                if ($sent && jns_add_customer_column_exists(TABLE_CUSTOMERS, 'welcome_email_sent')) {
+                if ($sent && zenx_add_customer_column_exists(TABLE_CUSTOMERS, 'welcome_email_sent')) {
                     $db->Execute(
                         "UPDATE " . TABLE_CUSTOMERS . " SET welcome_email_sent = 1 WHERE customers_id = " . $customerId . " LIMIT 1"
                     );
@@ -311,33 +315,33 @@ $authorizationOptions = [
 <body>
 <?php require DIR_WS_INCLUDES . 'header.php'; ?>
 <div class="container-fluid">
-<h1>Add Customer</h1>
+<h1>zenX Add Customer</h1>
 <p>Create a customer account and primary address from admin. Leave the password blank to generate a random
 password; the customer can then use Forgot Password to set their own. No email is sent unless you check the
 welcome-email box.</p>
 
 <?php if ($errors) { ?>
 <div class="alert alert-danger"><strong>Please fix the following:</strong>
-<ul><?php foreach ($errors as $error) { ?><li><?php echo jns_add_customer_e($error); ?></li><?php } ?></ul>
+<ul><?php foreach ($errors as $error) { ?><li><?php echo zenx_add_customer_e($error); ?></li><?php } ?></ul>
 <?php if (!empty($existingId)) { ?>
 <p><a class="btn btn-default" href="<?php echo zen_href_link(FILENAME_CUSTOMERS, 'cID=' . (int)$existingId . '&action=edit'); ?>">Open existing customer #<?php echo (int)$existingId; ?></a></p>
 <?php } ?>
 </div>
 <?php } ?>
 
-<form method="post" action="<?php echo zen_href_link(FILENAME_JNS_ADD_CUSTOMER); ?>" class="form-horizontal">
-<input type="hidden" name="securityToken" value="<?php echo jns_add_customer_e($_SESSION['securityToken'] ?? ''); ?>">
+<form method="post" action="<?php echo zen_href_link(FILENAME_ZENX_ADD_CUSTOMER); ?>" class="form-horizontal">
+<input type="hidden" name="securityToken" value="<?php echo zenx_add_customer_e($_SESSION['securityToken'] ?? ''); ?>">
 
 <div class="panel panel-default"><div class="panel-heading"><strong>Customer</strong></div><div class="panel-body">
 <div class="row">
 <div class="col-md-6"><div class="form-group"><label for="firstname">First name *</label>
-<input class="form-control" id="firstname" name="firstname" maxlength="32" required value="<?php echo jns_add_customer_e($values['firstname']); ?>"></div></div>
+<input class="form-control" id="firstname" name="firstname" maxlength="32" required value="<?php echo zenx_add_customer_e($values['firstname']); ?>"></div></div>
 <div class="col-md-6"><div class="form-group"><label for="lastname">Last name *</label>
-<input class="form-control" id="lastname" name="lastname" maxlength="32" required value="<?php echo jns_add_customer_e($values['lastname']); ?>"></div></div>
+<input class="form-control" id="lastname" name="lastname" maxlength="32" required value="<?php echo zenx_add_customer_e($values['lastname']); ?>"></div></div>
 <div class="col-md-6"><div class="form-group"><label for="email">Email address *</label>
-<input class="form-control" type="email" id="email" name="email" maxlength="96" required value="<?php echo jns_add_customer_e($values['email']); ?>"></div></div>
+<input class="form-control" type="email" id="email" name="email" maxlength="96" required value="<?php echo zenx_add_customer_e($values['email']); ?>"></div></div>
 <div class="col-md-6"><div class="form-group"><label for="telephone">Telephone</label>
-<input class="form-control" type="tel" id="telephone" name="telephone" maxlength="32" value="<?php echo jns_add_customer_e($values['telephone']); ?>"></div></div>
+<input class="form-control" type="tel" id="telephone" name="telephone" maxlength="32" value="<?php echo zenx_add_customer_e($values['telephone']); ?>"></div></div>
 <div class="col-md-6"><div class="form-group"><label for="password">Password</label>
 <input class="form-control" type="password" id="password" name="password" autocomplete="new-password">
 <span class="help-block">Blank = random password. Minimum <?php echo $passwordMin; ?> characters if entered.</span></div></div>
@@ -354,25 +358,25 @@ welcome-email box.</p>
 <div class="panel panel-default"><div class="panel-heading"><strong>Primary address</strong></div><div class="panel-body">
 <div class="row">
 <div class="col-md-6"><div class="form-group"><label for="company">Company</label>
-<input class="form-control" id="company" name="company" maxlength="64" value="<?php echo jns_add_customer_e($values['company']); ?>"></div></div>
+<input class="form-control" id="company" name="company" maxlength="64" value="<?php echo zenx_add_customer_e($values['company']); ?>"></div></div>
 <div class="col-md-6"><div class="form-group"><label for="street">Street address *</label>
-<input class="form-control" id="street" name="street" maxlength="128" required value="<?php echo jns_add_customer_e($values['street']); ?>"></div></div>
+<input class="form-control" id="street" name="street" maxlength="128" required value="<?php echo zenx_add_customer_e($values['street']); ?>"></div></div>
 <div class="col-md-6"><div class="form-group"><label for="suburb">Address line 2 / suburb</label>
-<input class="form-control" id="suburb" name="suburb" maxlength="128" value="<?php echo jns_add_customer_e($values['suburb']); ?>"></div></div>
+<input class="form-control" id="suburb" name="suburb" maxlength="128" value="<?php echo zenx_add_customer_e($values['suburb']); ?>"></div></div>
 <div class="col-md-6"><div class="form-group"><label for="city">City *</label>
-<input class="form-control" id="city" name="city" maxlength="128" required value="<?php echo jns_add_customer_e($values['city']); ?>"></div></div>
+<input class="form-control" id="city" name="city" maxlength="128" required value="<?php echo zenx_add_customer_e($values['city']); ?>"></div></div>
 <div class="col-md-6"><div class="form-group"><label for="country_id">Country *</label>
 <select class="form-control" id="country_id" name="country_id" required>
 <?php foreach ($countries as $country) { ?>
-<option value="<?php echo $country['id']; ?>"<?php echo $values['country_id'] === $country['id'] ? ' selected' : ''; ?>><?php echo jns_add_customer_e($country['name']); ?></option>
+<option value="<?php echo $country['id']; ?>"<?php echo $values['country_id'] === $country['id'] ? ' selected' : ''; ?>><?php echo zenx_add_customer_e($country['name']); ?></option>
 <?php } ?>
 </select></div></div>
 <div class="col-md-6"><div class="form-group"><label for="zone_id">State / province</label>
 <select class="form-control" id="zone_id" name="zone_id"></select>
-<input class="form-control" id="state" name="state" maxlength="128" value="<?php echo jns_add_customer_e($values['state']); ?>" style="display:none">
+<input class="form-control" id="state" name="state" maxlength="128" value="<?php echo zenx_add_customer_e($values['state']); ?>" style="display:none">
 </div></div>
 <div class="col-md-6"><div class="form-group"><label for="postcode">Postcode / ZIP *</label>
-<input class="form-control" id="postcode" name="postcode" maxlength="64" required value="<?php echo jns_add_customer_e($values['postcode']); ?>"></div></div>
+<input class="form-control" id="postcode" name="postcode" maxlength="64" required value="<?php echo zenx_add_customer_e($values['postcode']); ?>"></div></div>
 </div>
 </div></div>
 
@@ -381,25 +385,27 @@ welcome-email box.</p>
 <div class="col-md-6"><div class="form-group"><label for="group_pricing">Pricing group</label>
 <select class="form-control" id="group_pricing" name="group_pricing">
 <?php foreach ($groups as $group) { ?>
-<option value="<?php echo $group['id']; ?>"<?php echo $values['group_pricing'] === $group['id'] ? ' selected' : ''; ?>><?php echo jns_add_customer_e($group['name']); ?></option>
+<option value="<?php echo $group['id']; ?>"<?php echo $values['group_pricing'] === $group['id'] ? ' selected' : ''; ?>><?php echo zenx_add_customer_e($group['name']); ?></option>
 <?php } ?>
 </select></div></div>
 <div class="col-md-6"><div class="form-group"><label for="authorization">Authorization status</label>
 <select class="form-control" id="authorization" name="authorization">
 <?php foreach ($authorizationOptions as $id => $label) { ?>
-<option value="<?php echo $id; ?>"<?php echo $values['authorization'] === $id ? ' selected' : ''; ?>><?php echo jns_add_customer_e($label); ?></option>
+<option value="<?php echo $id; ?>"<?php echo $values['authorization'] === $id ? ' selected' : ''; ?>><?php echo zenx_add_customer_e($label); ?></option>
 <?php } ?>
 </select></div></div>
 <?php if ($hasWholesale) { ?>
 <div class="col-md-6"><div class="form-group"><label for="wholesale">Wholesale level</label>
-<input class="form-control" type="number" min="0" step="1" id="wholesale" name="wholesale" value="<?php echo (int)$values['wholesale']; ?>"></div></div>
+<input class="form-control" type="number" min="0" step="1" id="wholesale" name="wholesale" value="<?php echo (int)$values['wholesale']; ?>">
+<span class="help-block">0 = Retail. 1 or higher = wholesale pricing level.</span></div></div>
 <?php } ?>
 <?php if ($hasTaxExempt) { ?>
 <div class="col-md-6"><div class="form-group"><label for="tax_exempt">Tax exempt</label>
-<input class="form-control" id="tax_exempt" name="tax_exempt" value="<?php echo jns_add_customer_e($values['tax_exempt']); ?>"></div></div>
+<input class="form-control" id="tax_exempt" name="tax_exempt" placeholder="ALL" value="<?php echo zenx_add_customer_e($values['tax_exempt']); ?>">
+<span class="help-block">Enter ALL for full tax exemption, or leave blank if not exempt.</span></div></div>
 <?php } ?>
 <div class="col-md-6"><div class="form-group"><label for="referral">Referral</label>
-<input class="form-control" id="referral" name="referral" maxlength="32" value="<?php echo jns_add_customer_e($values['referral']); ?>"></div></div>
+<input class="form-control" id="referral" name="referral" maxlength="32" value="<?php echo zenx_add_customer_e($values['referral']); ?>"></div></div>
 </div>
 </div></div>
 
