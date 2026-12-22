@@ -1,12 +1,16 @@
-# zenX Add Customer v1.0.1 - Instructions
+# zenX Add Customer v1.0.2 - Instructions
 
-1. Copy `ZenxAddCustomer` into `zc_plugins/` so the plugin lives at `zc_plugins/ZenxAddCustomer/v1.0.1/`.
+1. Copy `ZenxAddCustomer` into `zc_plugins/` so the plugin lives at `zc_plugins/ZenxAddCustomer/v1.0.2/`.
 2. Install **zenX Add Customer** from Admin > Plugins > Plugin Manager.
 3. Configure it under Customers > zenX Add Customer.
 
+## Upgrading from v1.0.1
+
+Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then upgrade **zenX Add Customer** to v1.0.2 from Admin > Plugins > Plugin Manager. v1.0.2 is a layout-only admin cleanup (collapsible sections, field search, sticky Create Customer bar); field names, validation and customer-creation behavior are unchanged, and no settings or data are touched.
+
 ## Upgrading from v1.0.0 or earlier (plugin renamed in v1.0.1)
 
-Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then install **zenX Add Customer** v1.0.1 from Admin > Plugins > Plugin Manager. Do not uninstall the old plugin first. The installer migrates the old registration, admin page and profile grants; configuration keys, settings and data are unchanged. Once v1.0.1 shows installed and enabled, delete the old plugin folder from `zc_plugins/`.
+Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then install **zenX Add Customer** v1.0.2 from Admin > Plugins > Plugin Manager. Do not uninstall the old plugin first. The installer migrates the old registration, admin page and profile grants; configuration keys, settings and data are unchanged. Once v1.0.2 shows installed and enabled, delete the old plugin folder from `zc_plugins/`.
 
 ## Disable / uninstall
 

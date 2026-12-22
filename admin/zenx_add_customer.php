@@ -311,14 +311,73 @@ $authorizationOptions = [
 <html <?php echo HTML_PARAMS; ?>>
 <head>
 <?php require DIR_WS_INCLUDES . 'admin_html_head.php'; ?>
+<style>
+/* zenX Add Customer v1.0.2 — sectioned layout (layout only: same field
+   names/ids, same POST handler above, same values and validation). */
+.zenx-ac-admin .zac-note{background:#eef5fc;border:1px solid #c9def2;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-note,body.zenx-dark .zenx-ac-admin .zac-note{background:#16222f;border-color:#2b4a68}
+.zenx-ac-admin .zac-badges{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.zenx-ac-admin .zac-badge{display:inline-block;padding:2px 10px;border-radius:10px;background:#e8eef5;color:#1b3a5c;font-size:12px;font-weight:700}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-badge,body.zenx-dark .zenx-ac-admin .zac-badge{background:#2c3846;color:#c7d5e4}
+.zenx-ac-admin .zac-toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:6px 0 14px}
+.zenx-ac-admin .zac-search{flex:1 1 280px}
+.zenx-ac-admin .zac-search label{font-weight:700;margin-bottom:4px}
+.zenx-ac-admin .zac-tools{display:flex;gap:8px;flex-wrap:wrap}
+.zenx-ac-admin .zac-btn{background:#fff;color:#1b3a5c;border:1px solid #b9c9dc;font-weight:600}
+.zenx-ac-admin .zac-btn:hover{background:#e8eef5;color:#1b3a5c}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-btn,body.zenx-dark .zenx-ac-admin .zac-btn{background:#2c3846;color:#e6edf5;border-color:#46566b}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-btn:hover,body.zenx-dark .zenx-ac-admin .zac-btn:hover{background:#37465a;color:#fff}
+.zenx-ac-admin .zac-count{flex-basis:100%;margin:0;color:#64748b}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-count,body.zenx-dark .zenx-ac-admin .zac-count{color:#9aa7b5}
+.zenx-ac-admin .zac-section{border:1px solid #dbe4ef;border-radius:10px;margin:0 0 14px;background:#fff}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-section,body.zenx-dark .zenx-ac-admin .zac-section{background:#232b36;border-color:#333c48}
+.zenx-ac-admin .zac-section>summary{cursor:pointer;padding:14px 16px;list-style:none}
+.zenx-ac-admin .zac-section>summary::-webkit-details-marker{display:none}
+.zenx-ac-admin .zac-section>summary:before{content:"\25B8";display:inline-block;margin-right:8px;color:#2b6cb0;font-weight:700}
+.zenx-ac-admin .zac-section[open]>summary:before{content:"\25BE"}
+.zenx-ac-admin .zac-title{font-size:17px;font-weight:700}
+.zenx-ac-admin .zac-section-badge{display:inline-block;margin-left:10px;padding:1px 9px;border-radius:10px;background:#e8eef5;color:#1b3a5c;font-size:12px;font-weight:700;vertical-align:2px}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-section-badge,body.zenx-dark .zenx-ac-admin .zac-section-badge{background:#2c3846;color:#c7d5e4}
+.zenx-ac-admin .zac-section-help{display:block;margin:4px 0 0 22px;color:#64748b;font-size:13px}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-section-help,body.zenx-dark .zenx-ac-admin .zac-section-help{color:#9aa7b5}
+.zenx-ac-admin .zac-body{padding:2px 16px 14px}
+.zenx-ac-admin .zac-row{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:8px 22px;padding:11px 0;border-bottom:1px solid #e8eef5;align-items:start}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-row,body.zenx-dark .zenx-ac-admin .zac-row{border-color:#333c48}
+.zenx-ac-admin .zac-row:last-child{border-bottom:0}
+.zenx-ac-admin .zac-label label{margin:6px 0 2px;font-weight:600}
+.zenx-ac-admin .zac-help{display:block;color:#64748b;font-size:13px}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-help,body.zenx-dark .zenx-ac-admin .zac-help{color:#9aa7b5}
+.zenx-ac-admin .zac-field select,.zenx-ac-admin .zac-field input[type="text"],.zenx-ac-admin .zac-field input[type="email"],.zenx-ac-admin .zac-field input[type="tel"],.zenx-ac-admin .zac-field input[type="password"],.zenx-ac-admin .zac-field input[type="number"],.zenx-ac-admin .zac-field input:not([type]){max-width:520px}
+.zenx-ac-admin .zac-check{display:block;margin:6px 0;font-weight:400}
+.zenx-ac-admin .zac-radio{display:inline-block;margin:6px 18px 6px 0;font-weight:400}
+.zenx-ac-admin .zac-savebar{position:sticky;bottom:0;z-index:20;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border-top:2px solid #dbe4ef;padding:12px 4px;margin-top:14px}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-savebar,body.zenx-dark .zenx-ac-admin .zac-savebar{background:#1e242e;border-color:#333c48}
+.zenx-ac-admin .zac-dirty{color:#64748b;font-weight:600}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-dirty,body.zenx-dark .zenx-ac-admin .zac-dirty{color:#9aa7b5}
+.zenx-ac-admin .zac-savebar.zac-dirty-on{border-top-color:#d97706}
+.zenx-ac-admin .zac-savebar.zac-dirty-on .zac-dirty{color:#b45309}
+body.zenx-admin-skin.zenx-dark .zenx-ac-admin .zac-savebar.zac-dirty-on .zac-dirty,body.zenx-dark .zenx-ac-admin .zac-savebar.zac-dirty-on .zac-dirty{color:#fbbf24}
+.zenx-ac-admin .zac-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){
+ .zenx-ac-admin .zac-row{grid-template-columns:1fr;gap:2px}
+ .zenx-ac-admin .zac-section-help{margin-left:0}
+ .zenx-ac-admin .zac-body{padding:2px 10px 12px}
+ .zenx-ac-admin .zac-section>summary{padding:12px 10px}
+}
+</style>
 </head>
 <body>
 <?php require DIR_WS_INCLUDES . 'header.php'; ?>
-<div class="container-fluid">
+<div class="container-fluid zenx-ac-admin">
 <h1>zenX Add Customer</h1>
-<p>Create a customer account and primary address from admin. Leave the password blank to generate a random
+<div class="zac-note">Create a customer account and primary address from admin. Leave the password blank to generate a random
 password; the customer can then use Forgot Password to set their own. No email is sent unless you check the
-welcome-email box.</p>
+welcome-email box.</div>
+<div class="zac-badges">
+<span class="zac-badge">Required: name, email, street, city, postcode / ZIP</span>
+<span class="zac-badge">Password optional</span>
+<span class="zac-badge">Welcome email optional</span>
+</div>
 
 <?php if ($errors) { ?>
 <div class="alert alert-danger"><strong>Please fix the following:</strong>
@@ -329,88 +388,155 @@ welcome-email box.</p>
 </div>
 <?php } ?>
 
-<form method="post" action="<?php echo zen_href_link(FILENAME_ZENX_ADD_CUSTOMER); ?>" class="form-horizontal">
+<div class="zac-toolbar">
+  <div class="zac-search">
+    <label for="zacSearch">Search fields</label>
+    <input type="search" id="zacSearch" class="form-control"
+      placeholder="Try: email, password, city, wholesale, newsletter…" autocomplete="off">
+  </div>
+  <div class="zac-tools">
+    <a class="btn btn-default btn-sm zac-btn" href="#zac-customer">Customer</a>
+    <a class="btn btn-default btn-sm zac-btn" href="#zac-address">Primary address</a>
+    <a class="btn btn-default btn-sm zac-btn" href="#zac-options">Account options</a>
+    <button type="button" class="btn btn-default btn-sm zac-btn" id="zacExpand">Expand all</button>
+    <button type="button" class="btn btn-default btn-sm zac-btn" id="zacCollapse">Collapse all</button>
+  </div>
+  <p class="zac-count" id="zacCount" aria-live="polite"></p>
+</div>
+<p id="zacNoResults" hidden>No fields match that search. Clear the search box to see everything again.</p>
+
+<form method="post" id="zacForm" action="<?php echo zen_href_link(FILENAME_ZENX_ADD_CUSTOMER); ?>">
 <input type="hidden" name="securityToken" value="<?php echo zenx_add_customer_e($_SESSION['securityToken'] ?? ''); ?>">
 
-<div class="panel panel-default"><div class="panel-heading"><strong>Customer</strong></div><div class="panel-body">
-<div class="row">
-<div class="col-md-6"><div class="form-group"><label for="firstname">First name *</label>
-<input class="form-control" id="firstname" name="firstname" maxlength="32" required value="<?php echo zenx_add_customer_e($values['firstname']); ?>"></div></div>
-<div class="col-md-6"><div class="form-group"><label for="lastname">Last name *</label>
-<input class="form-control" id="lastname" name="lastname" maxlength="32" required value="<?php echo zenx_add_customer_e($values['lastname']); ?>"></div></div>
-<div class="col-md-6"><div class="form-group"><label for="email">Email address *</label>
-<input class="form-control" type="email" id="email" name="email" maxlength="96" required value="<?php echo zenx_add_customer_e($values['email']); ?>"></div></div>
-<div class="col-md-6"><div class="form-group"><label for="telephone">Telephone</label>
-<input class="form-control" type="tel" id="telephone" name="telephone" maxlength="32" value="<?php echo zenx_add_customer_e($values['telephone']); ?>"></div></div>
-<div class="col-md-6"><div class="form-group"><label for="password">Password</label>
-<input class="form-control" type="password" id="password" name="password" autocomplete="new-password">
-<span class="help-block">Blank = random password. Minimum <?php echo $passwordMin; ?> characters if entered.</span></div></div>
-<div class="col-md-6"><div class="form-group"><label for="password_confirm">Confirm password</label>
-<input class="form-control" type="password" id="password_confirm" name="password_confirm" autocomplete="new-password"></div></div>
+<details class="zac-section" id="zac-customer" open>
+<summary><span class="zac-title">Customer</span><span class="zac-section-badge">9 fields</span><span class="zac-section-help">Name, contact details, password and email choices.</span></summary>
+<div class="zac-body">
+<div class="zac-row" data-search="customer first name firstname required">
+<div class="zac-label"><label for="firstname">First name *</label><span class="zac-help">Required.</span></div>
+<div class="zac-field"><input class="form-control" id="firstname" name="firstname" maxlength="32" required value="<?php echo zenx_add_customer_e($values['firstname']); ?>"></div>
 </div>
-<label><input type="checkbox" name="newsletter" value="1"<?php echo $values['newsletter'] ? ' checked' : ''; ?>> Subscribe to newsletter</label><br>
-<label><input type="checkbox" name="send_welcome" value="1"<?php echo $values['send_welcome'] ? ' checked' : ''; ?>> Email the customer that an account was created (password is never emailed)</label>
-<div class="form-group" style="margin-top:12px"><label>Email format</label><br>
-<label><input type="radio" name="email_format" value="HTML"<?php echo $values['email_format'] === 'HTML' ? ' checked' : ''; ?>> HTML</label>
-&nbsp;&nbsp;<label><input type="radio" name="email_format" value="TEXT"<?php echo $values['email_format'] === 'TEXT' ? ' checked' : ''; ?>> Text</label></div>
-</div></div>
+<div class="zac-row" data-search="customer last name lastname required">
+<div class="zac-label"><label for="lastname">Last name *</label><span class="zac-help">Required.</span></div>
+<div class="zac-field"><input class="form-control" id="lastname" name="lastname" maxlength="32" required value="<?php echo zenx_add_customer_e($values['lastname']); ?>"></div>
+</div>
+<div class="zac-row" data-search="customer email address required duplicate">
+<div class="zac-label"><label for="email">Email address *</label><span class="zac-help">Required. Must not already belong to another customer.</span></div>
+<div class="zac-field"><input class="form-control" type="email" id="email" name="email" maxlength="96" required value="<?php echo zenx_add_customer_e($values['email']); ?>"></div>
+</div>
+<div class="zac-row" data-search="customer telephone phone">
+<div class="zac-label"><label for="telephone">Telephone</label><span class="zac-help">Optional.</span></div>
+<div class="zac-field"><input class="form-control" type="tel" id="telephone" name="telephone" maxlength="32" value="<?php echo zenx_add_customer_e($values['telephone']); ?>"></div>
+</div>
+<div class="zac-row" data-search="customer password blank random generate forgot">
+<div class="zac-label"><label for="password">Password</label><span class="zac-help">Blank = random password. Minimum <?php echo $passwordMin; ?> characters if entered.</span></div>
+<div class="zac-field"><input class="form-control" type="password" id="password" name="password" autocomplete="new-password"></div>
+</div>
+<div class="zac-row" data-search="customer confirm password">
+<div class="zac-label"><label for="password_confirm">Confirm password</label><span class="zac-help">Repeat the password above, or leave both blank.</span></div>
+<div class="zac-field"><input class="form-control" type="password" id="password_confirm" name="password_confirm" autocomplete="new-password"></div>
+</div>
+<div class="zac-row" data-search="customer newsletter subscribe">
+<div class="zac-label"><label for="newsletter">Newsletter</label><span class="zac-help">Subscribe this customer to the newsletter.</span></div>
+<div class="zac-field"><label class="zac-check"><input type="checkbox" id="newsletter" name="newsletter" value="1"<?php echo $values['newsletter'] ? ' checked' : ''; ?>> Subscribe to newsletter</label></div>
+</div>
+<div class="zac-row" data-search="customer welcome email account created send">
+<div class="zac-label"><label for="send_welcome">Welcome email</label><span class="zac-help">No email is sent unless this is checked. The password is never emailed.</span></div>
+<div class="zac-field"><label class="zac-check"><input type="checkbox" id="send_welcome" name="send_welcome" value="1"<?php echo $values['send_welcome'] ? ' checked' : ''; ?>> Email the customer that an account was created (password is never emailed)</label></div>
+</div>
+<div class="zac-row" data-search="customer email format html text">
+<div class="zac-label"><label>Email format</label><span class="zac-help">Format for emails sent to this customer.</span></div>
+<div class="zac-field">
+<label class="zac-radio"><input type="radio" name="email_format" value="HTML"<?php echo $values['email_format'] === 'HTML' ? ' checked' : ''; ?>> HTML</label>
+<label class="zac-radio"><input type="radio" name="email_format" value="TEXT"<?php echo $values['email_format'] === 'TEXT' ? ' checked' : ''; ?>> Text</label>
+</div>
+</div>
+</div>
+</details>
 
-<div class="panel panel-default"><div class="panel-heading"><strong>Primary address</strong></div><div class="panel-body">
-<div class="row">
-<div class="col-md-6"><div class="form-group"><label for="company">Company</label>
-<input class="form-control" id="company" name="company" maxlength="64" value="<?php echo zenx_add_customer_e($values['company']); ?>"></div></div>
-<div class="col-md-6"><div class="form-group"><label for="street">Street address *</label>
-<input class="form-control" id="street" name="street" maxlength="128" required value="<?php echo zenx_add_customer_e($values['street']); ?>"></div></div>
-<div class="col-md-6"><div class="form-group"><label for="suburb">Address line 2 / suburb</label>
-<input class="form-control" id="suburb" name="suburb" maxlength="128" value="<?php echo zenx_add_customer_e($values['suburb']); ?>"></div></div>
-<div class="col-md-6"><div class="form-group"><label for="city">City *</label>
-<input class="form-control" id="city" name="city" maxlength="128" required value="<?php echo zenx_add_customer_e($values['city']); ?>"></div></div>
-<div class="col-md-6"><div class="form-group"><label for="country_id">Country *</label>
-<select class="form-control" id="country_id" name="country_id" required>
+<details class="zac-section" id="zac-address" open>
+<summary><span class="zac-title">Primary address</span><span class="zac-section-badge">7 fields</span><span class="zac-section-help">The customer's default address. Street, city and postcode / ZIP are required.</span></summary>
+<div class="zac-body">
+<div class="zac-row" data-search="address company business">
+<div class="zac-label"><label for="company">Company</label><span class="zac-help">Optional.</span></div>
+<div class="zac-field"><input class="form-control" id="company" name="company" maxlength="64" value="<?php echo zenx_add_customer_e($values['company']); ?>"></div>
+</div>
+<div class="zac-row" data-search="address street required">
+<div class="zac-label"><label for="street">Street address *</label><span class="zac-help">Required.</span></div>
+<div class="zac-field"><input class="form-control" id="street" name="street" maxlength="128" required value="<?php echo zenx_add_customer_e($values['street']); ?>"></div>
+</div>
+<div class="zac-row" data-search="address line 2 suburb">
+<div class="zac-label"><label for="suburb">Address line 2 / suburb</label><span class="zac-help">Optional.</span></div>
+<div class="zac-field"><input class="form-control" id="suburb" name="suburb" maxlength="128" value="<?php echo zenx_add_customer_e($values['suburb']); ?>"></div>
+</div>
+<div class="zac-row" data-search="address city required">
+<div class="zac-label"><label for="city">City *</label><span class="zac-help">Required.</span></div>
+<div class="zac-field"><input class="form-control" id="city" name="city" maxlength="128" required value="<?php echo zenx_add_customer_e($values['city']); ?>"></div>
+</div>
+<div class="zac-row" data-search="address country required">
+<div class="zac-label"><label for="country_id">Country *</label><span class="zac-help">Required. Changing the country reloads the state / province list.</span></div>
+<div class="zac-field"><select class="form-control" id="country_id" name="country_id" required>
 <?php foreach ($countries as $country) { ?>
 <option value="<?php echo $country['id']; ?>"<?php echo $values['country_id'] === $country['id'] ? ' selected' : ''; ?>><?php echo zenx_add_customer_e($country['name']); ?></option>
 <?php } ?>
-</select></div></div>
-<div class="col-md-6"><div class="form-group"><label for="zone_id">State / province</label>
-<select class="form-control" id="zone_id" name="zone_id"></select>
-<input class="form-control" id="state" name="state" maxlength="128" value="<?php echo zenx_add_customer_e($values['state']); ?>" style="display:none">
-</div></div>
-<div class="col-md-6"><div class="form-group"><label for="postcode">Postcode / ZIP *</label>
-<input class="form-control" id="postcode" name="postcode" maxlength="64" required value="<?php echo zenx_add_customer_e($values['postcode']); ?>"></div></div>
+</select></div>
 </div>
-</div></div>
+<div class="zac-row" data-search="address state province zone">
+<div class="zac-label"><label for="zone_id">State / province</label><span class="zac-help">Pick from the list when the country has zones; otherwise type it in.</span></div>
+<div class="zac-field"><select class="form-control" id="zone_id" name="zone_id"></select>
+<input class="form-control" id="state" name="state" maxlength="128" value="<?php echo zenx_add_customer_e($values['state']); ?>" style="display:none"></div>
+</div>
+<div class="zac-row" data-search="address postcode zip required">
+<div class="zac-label"><label for="postcode">Postcode / ZIP *</label><span class="zac-help">Required.</span></div>
+<div class="zac-field"><input class="form-control" id="postcode" name="postcode" maxlength="64" required value="<?php echo zenx_add_customer_e($values['postcode']); ?>"></div>
+</div>
+</div>
+</details>
 
-<div class="panel panel-default"><div class="panel-heading"><strong>Account options</strong></div><div class="panel-body">
-<div class="row">
-<div class="col-md-6"><div class="form-group"><label for="group_pricing">Pricing group</label>
-<select class="form-control" id="group_pricing" name="group_pricing">
+<details class="zac-section" id="zac-options" open>
+<summary><span class="zac-title">Account options</span><span class="zac-section-badge"><?php echo 3 + ($hasWholesale ? 1 : 0) + ($hasTaxExempt ? 1 : 0); ?> fields</span><span class="zac-section-help">Pricing, authorization and referral for the new account.</span></summary>
+<div class="zac-body">
+<div class="zac-row" data-search="options pricing group discount">
+<div class="zac-label"><label for="group_pricing">Pricing group</label><span class="zac-help">Group pricing discount for this customer, or None.</span></div>
+<div class="zac-field"><select class="form-control" id="group_pricing" name="group_pricing">
 <?php foreach ($groups as $group) { ?>
 <option value="<?php echo $group['id']; ?>"<?php echo $values['group_pricing'] === $group['id'] ? ' selected' : ''; ?>><?php echo zenx_add_customer_e($group['name']); ?></option>
 <?php } ?>
-</select></div></div>
-<div class="col-md-6"><div class="form-group"><label for="authorization">Authorization status</label>
-<select class="form-control" id="authorization" name="authorization">
+</select></div>
+</div>
+<div class="zac-row" data-search="options authorization status approved pending banned">
+<div class="zac-label"><label for="authorization">Authorization status</label><span class="zac-help">Approved lets the customer shop straight away.</span></div>
+<div class="zac-field"><select class="form-control" id="authorization" name="authorization">
 <?php foreach ($authorizationOptions as $id => $label) { ?>
 <option value="<?php echo $id; ?>"<?php echo $values['authorization'] === $id ? ' selected' : ''; ?>><?php echo zenx_add_customer_e($label); ?></option>
 <?php } ?>
-</select></div></div>
+</select></div>
+</div>
 <?php if ($hasWholesale) { ?>
-<div class="col-md-6"><div class="form-group"><label for="wholesale">Wholesale level</label>
-<input class="form-control" type="number" min="0" step="1" id="wholesale" name="wholesale" value="<?php echo (int)$values['wholesale']; ?>">
-<span class="help-block">0 = Retail. 1 or higher = wholesale pricing level.</span></div></div>
+<div class="zac-row" data-search="options wholesale level retail">
+<div class="zac-label"><label for="wholesale">Wholesale level</label><span class="zac-help">0 = Retail. 1 or higher = wholesale pricing level.</span></div>
+<div class="zac-field"><input class="form-control" type="number" min="0" step="1" id="wholesale" name="wholesale" value="<?php echo (int)$values['wholesale']; ?>"></div>
+</div>
 <?php } ?>
 <?php if ($hasTaxExempt) { ?>
-<div class="col-md-6"><div class="form-group"><label for="tax_exempt">Tax exempt</label>
-<input class="form-control" id="tax_exempt" name="tax_exempt" placeholder="ALL" value="<?php echo zenx_add_customer_e($values['tax_exempt']); ?>">
-<span class="help-block">Enter ALL for full tax exemption, or leave blank if not exempt.</span></div></div>
-<?php } ?>
-<div class="col-md-6"><div class="form-group"><label for="referral">Referral</label>
-<input class="form-control" id="referral" name="referral" maxlength="32" value="<?php echo zenx_add_customer_e($values['referral']); ?>"></div></div>
+<div class="zac-row" data-search="options tax exempt exemption">
+<div class="zac-label"><label for="tax_exempt">Tax exempt</label><span class="zac-help">Enter ALL for full tax exemption, or leave blank if not exempt.</span></div>
+<div class="zac-field"><input class="form-control" id="tax_exempt" name="tax_exempt" placeholder="ALL" value="<?php echo zenx_add_customer_e($values['tax_exempt']); ?>"></div>
 </div>
-</div></div>
+<?php } ?>
+<div class="zac-row" data-search="options referral referred">
+<div class="zac-label"><label for="referral">Referral</label><span class="zac-help">Optional referral code or source.</span></div>
+<div class="zac-field"><input class="form-control" id="referral" name="referral" maxlength="32" value="<?php echo zenx_add_customer_e($values['referral']); ?>"></div>
+</div>
+</div>
+</details>
 
-<button type="submit" class="btn btn-primary">Create Customer</button>
+<div class="zac-savebar" id="zacSavebar">
+<span class="zac-dirty" id="zacDirty">No unsaved changes</span>
+<span class="zac-actions">
 <a class="btn btn-default" href="<?php echo zen_href_link(FILENAME_CUSTOMERS); ?>">Cancel</a>
+<button type="submit" class="btn btn-primary" id="zacCreate">Create Customer</button>
+</span>
+</div>
 </form>
 </div>
 <script>
@@ -448,6 +574,83 @@ welcome-email box.</p>
   }
   country.addEventListener('change', function () { selectedZone = 0; refreshZones(); });
   refreshZones();
+
+  var form = document.getElementById('zacForm');
+  if (!form) return;
+  var search = document.getElementById('zacSearch');
+  var count = document.getElementById('zacCount');
+  var noResults = document.getElementById('zacNoResults');
+  var sections = Array.prototype.slice.call(form.querySelectorAll('.zac-section'));
+  var initialOpen = sections.map(function (s) { return s.open; });
+  function applySearch() {
+    var q = (search.value || '').trim().toLowerCase();
+    var terms = q === '' ? [] : q.split(/\s+/);
+    var matches = 0;
+    sections.forEach(function (section, i) {
+      var sectionMatches = 0;
+      section.querySelectorAll('.zac-row').forEach(function (row) {
+        var hay = row.getAttribute('data-search') || '';
+        var show = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        row.style.display = show ? '' : 'none';
+        if (show) { sectionMatches++; matches++; }
+      });
+      section.style.display = sectionMatches > 0 ? '' : 'none';
+      section.open = terms.length > 0 ? sectionMatches > 0 : initialOpen[i];
+    });
+    count.textContent = terms.length === 0 ? '' :
+      matches + (matches === 1 ? ' field matches' : ' fields match');
+    noResults.hidden = !(terms.length > 0 && matches === 0);
+  }
+  if (search) {
+    search.addEventListener('input', applySearch);
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') e.preventDefault();
+    });
+  }
+  var expand = document.getElementById('zacExpand');
+  var collapse = document.getElementById('zacCollapse');
+  if (expand) expand.addEventListener('click', function () {
+    sections.forEach(function (s) { s.open = true; });
+  });
+  if (collapse) collapse.addEventListener('click', function () {
+    sections.forEach(function (s) { s.open = false; });
+  });
+
+  var saveBar = document.getElementById('zacSavebar');
+  var dirtyLabel = document.getElementById('zacDirty');
+  var inputs = Array.prototype.slice.call(form.querySelectorAll('input, select'));
+  function snapshot(el) {
+    return (el.type === 'checkbox' || el.type === 'radio') ? (el.checked ? '1' : '0') : el.value;
+  }
+  var initial = inputs.map(snapshot);
+  var submitting = false;
+  function isDirty() {
+    return inputs.some(function (el, i) { return snapshot(el) !== initial[i]; });
+  }
+  function refreshDirty() {
+    var dirty = isDirty();
+    dirtyLabel.textContent = dirty ? 'Unsaved changes — press Create Customer' : 'No unsaved changes';
+    saveBar.classList.toggle('zac-dirty-on', dirty);
+  }
+  inputs.forEach(function (el) {
+    el.addEventListener('input', refreshDirty);
+    el.addEventListener('change', refreshDirty);
+  });
+  // A required field hidden by search or a collapsed section cannot be
+  // focused by browser validation, so reveal everything before it runs.
+  var create = document.getElementById('zacCreate');
+  if (create) create.addEventListener('click', function () {
+    if (search && search.value !== '') { search.value = ''; applySearch(); }
+    sections.forEach(function (s) { s.style.display = ''; s.open = true; });
+  });
+  form.addEventListener('submit', function () { submitting = true; });
+  window.addEventListener('beforeunload', function (e) {
+    if (!submitting && isDirty()) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+  refreshDirty();
 })();
 </script>
 <?php require DIR_WS_INCLUDES . 'footer.php'; ?>

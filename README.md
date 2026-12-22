@@ -1,6 +1,6 @@
 # zenX Add Customer
 
-Encapsulated Zen Cart 2.2.x plugin that adds **Customers > zenX Add Customer** to admin.
+Encapsulated Zen Cart 2.2.2 / 2.2.3 plugin (v1.0.2) that adds **Customers > zenX Add Customer** to admin.
 
 Zen Cart core admin can edit and delete existing customers, reset passwords, and log in as an existing customer, but it does not provide an add-new-customer form. This plugin fills that gap without modifying core files.
 
@@ -15,12 +15,17 @@ Zen Cart core admin can edit and delete existing customers, reset passwords, and
 - Optional welcome email; passwords are never emailed
 - Admin activity log entry
 - Redirects to the new customer's core edit page after creation
+- Sectioned admin layout: collapsible Customer / Primary address / Account options sections, field search, expand/collapse, sticky Create Customer bar with unsaved-changes warning, dark/light styling
 
 ## Install
 
 Copy `ZenxAddCustomer` into `zc_plugins/`, then install **zenX Add Customer** from
 Modules > Plugin Manager. Grant the admin profile access to Customers > zenX Add Customer if needed.
 
+## Upgrading from v1.0.1
+
+Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then upgrade **zenX Add Customer** to v1.0.2 from Admin > Plugins > Plugin Manager. Layout-only admin cleanup; no settings, data or behavior changes.
+
 ## Upgrading from v1.0.0 or earlier (plugin renamed in v1.0.1)
 
-Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then install **zenX Add Customer** v1.0.1 from Admin > Plugins > Plugin Manager. Do not uninstall the old plugin first. The installer migrates the old registration, admin page and profile grants; configuration keys, settings and data are unchanged. Once v1.0.1 shows installed and enabled, delete the old plugin folder from `zc_plugins/`.
+Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then install **zenX Add Customer** v1.0.2 from Admin > Plugins > Plugin Manager. Do not uninstall the old plugin first. The installer migrates the old registration, admin page and profile grants; configuration keys, settings and data are unchanged. Once v1.0.2 shows installed and enabled, delete the old plugin folder from `zc_plugins/`.
