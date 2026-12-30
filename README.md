@@ -33,3 +33,8 @@ Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then install **zenX Add Cu
 ## v1.0.3 (2026-12-23)
 
 Compatibility widened to Zen Cart 2.0.0-2.2.3 (PHP 8.0+). Installer already used direct DB writes; wholesale field was already column/constant-guarded (customers_whole exists in 2.0.0 core). No settings or data changes; upgrade via Plugin Manager as usual and delete the old version folder afterwards.
+
+
+## v1.0.4 (2026-12-30)
+
+- Direct-access guards: opening a plugin PHP file by its web address now shows "Illegal Access" instead of a server error.
