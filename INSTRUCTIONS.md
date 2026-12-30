@@ -1,4 +1,4 @@
-# zenX Add Customer v1.0.2 - Instructions
+# zenX Add Customer v1.0.3 - Instructions
 
 1. Copy `ZenxAddCustomer` into `zc_plugins/` so the plugin lives at `zc_plugins/ZenxAddCustomer/v1.0.2/`.
 2. Install **zenX Add Customer** from Admin > Plugins > Plugin Manager.
@@ -15,3 +15,7 @@ Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then install **zenX Add Cu
 ## Disable / uninstall
 
 Disable or uninstall from Admin > Plugins > Plugin Manager. Uninstall removes the admin menu entry; customer/product data and image files are kept. Delete the plugin folder from `zc_plugins/` afterwards if you want it gone completely.
+
+## v1.0.3 (2026-12-23)
+
+Compatibility widened to Zen Cart 2.0.0-2.2.3 (PHP 8.0+). Installer already used direct DB writes; wholesale field was already column/constant-guarded (customers_whole exists in 2.0.0 core). No settings or data changes; upgrade via Plugin Manager as usual and delete the old version folder afterwards.

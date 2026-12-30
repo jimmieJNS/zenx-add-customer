@@ -1,6 +1,6 @@
 # zenX Add Customer
 
-Encapsulated Zen Cart 2.2.2 / 2.2.3 plugin (v1.0.2) that adds **Customers > zenX Add Customer** to admin.
+Encapsulated Zen Cart 2.0.0-2.2.3 plugin (v1.0.2) that adds **Customers > zenX Add Customer** to admin.
 
 Zen Cart core admin can edit and delete existing customers, reset passwords, and log in as an existing customer, but it does not provide an add-new-customer form. This plugin fills that gap without modifying core files.
 
@@ -29,3 +29,7 @@ Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then upgrade **zenX Add Cu
 ## Upgrading from v1.0.0 or earlier (plugin renamed in v1.0.1)
 
 Copy the `ZenxAddCustomer` folder into `zc_plugins/`, then install **zenX Add Customer** v1.0.2 from Admin > Plugins > Plugin Manager. Do not uninstall the old plugin first. The installer migrates the old registration, admin page and profile grants; configuration keys, settings and data are unchanged. Once v1.0.2 shows installed and enabled, delete the old plugin folder from `zc_plugins/`.
+
+## v1.0.3 (2026-12-23)
+
+Compatibility widened to Zen Cart 2.0.0-2.2.3 (PHP 8.0+). Installer already used direct DB writes; wholesale field was already column/constant-guarded (customers_whole exists in 2.0.0 core). No settings or data changes; upgrade via Plugin Manager as usual and delete the old version folder afterwards.
